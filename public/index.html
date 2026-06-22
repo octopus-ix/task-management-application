@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Taskflow</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="auth-panel" id="authPanel">
+        <div class="brand-block">
+          <span class="brand-mark">TF</span>
+          <div>
+            <h1>Taskflow</h1>
+            <p>Plan, track, and finish team work from one focused board.</p>
+          </div>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button class="tab-button is-active" type="button" data-auth-mode="login">Sign in</button>
+            <button class="tab-button" type="button" data-auth-mode="register">Create account</button>
+          </div>
+
+          <form id="authForm" class="form-stack">
+            <label class="field register-only">
+              <span>Name</span>
+              <input id="nameInput" name="name" autocomplete="name" placeholder="Alex Morgan">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input id="emailInput" name="email" type="email" autocomplete="email" required placeholder="alex@example.com">
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" required placeholder="6+ characters">
+            </label>
+            <p class="message" id="authMessage" role="status"></p>
+            <button class="primary-button" type="submit" id="authSubmit">Sign in</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard is-hidden" id="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Task workspace</p>
+            <h1>Today&apos;s work</h1>
+          </div>
+          <div class="account-area">
+            <span id="userName"></span>
+            <button class="ghost-button" type="button" id="logoutButton" title="Sign out">Sign out</button>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Task summary">
+          <article class="summary-tile">
+            <span>Total</span>
+            <strong id="totalCount">0</strong>
+          </article>
+          <article class="summary-tile">
+            <span>In progress</span>
+            <strong id="doingCount">0</strong>
+          </article>
+          <article class="summary-tile">
+            <span>Done</span>
+            <strong id="doneCount">0</strong>
+          </article>
+          <article class="summary-tile">
+            <span>Due soon</span>
+            <strong id="dueSoonCount">0</strong>
+          </article>
+        </section>
+
+        <section class="work-area">
+          <aside class="task-editor" aria-label="Task editor">
+            <div class="section-heading">
+              <h2 id="editorTitle">New task</h2>
+              <button class="icon-button" type="button" id="clearFormButton" title="Clear form">+</button>
+            </div>
+            <form id="taskForm" class="form-stack">
+              <input type="hidden" id="taskId">
+              <label class="field">
+                <span>Title</span>
+                <input id="taskTitle" required maxlength="90" placeholder="Prepare sprint plan">
+              </label>
+              <label class="field">
+                <span>Description</span>
+                <textarea id="taskDescription" rows="5" maxlength="500" placeholder="Add notes, requirements, or next steps"></textarea>
+              </label>
+              <div class="field-row">
+                <label class="field">
+                  <span>Status</span>
+                  <select id="taskStatus">
+                    <option value="todo">To do</option>
+                    <option value="doing">Doing</option>
+                    <option value="done">Done</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Priority</span>
+                  <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Due date</span>
+                <input id="taskDueDate" type="date">
+              </label>
+              <p class="message" id="taskMessage" role="status"></p>
+              <button class="primary-button" type="submit" id="taskSubmit">Create task</button>
+            </form>
+          </aside>
+
+          <section class="task-board">
+            <div class="board-tools">
+              <label class="search-field">
+                <span>Search</span>
+                <input id="searchInput" placeholder="Find tasks">
+              </label>
+              <div class="segmented-control" aria-label="Filter tasks">
+                <button class="segment is-active" type="button" data-filter="all">All</button>
+                <button class="segment" type="button" data-filter="todo">To do</button>
+                <button class="segment" type="button" data-filter="doing">Doing</button>
+                <button class="segment" type="button" data-filter="done">Done</button>
+              </div>
+            </div>
+            <div class="columns" id="taskColumns" aria-live="polite"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
